@@ -1,0 +1,57 @@
+/* IBW brand kit. Sizes are px on the real canvas (1080x1350, 1080x1080, 1080x1920, 1600x900, 1920x1080, 1920x1200). */
+@font-face{font-family:Jost;src:url(../assets/fonts/Jost-VariableFont_wght.ttf) format("truetype");font-weight:100 900}
+:root{--ibw-black:#000;--ibw-ground:#111;--ibw-white:#fff;--ibw-surface:#1A1A1A;--ibw-line:#2B2B2B;--ibw-muted:#9B9B9B;
+ --ibw-yellow:#FFF42F;--ibw-orange:#FFA232;--ibw-pink:#F450B2;--ibw-cyan:#3FCBFF;--ibw-lime:#D0D81D;
+ --ibw-spectrum:#FFF42F 10%,#FFA232 31.25%,#F450B2 46.88%,#3FCBFF 71%,#D0D81D 96%}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:Jost,sans-serif;color:#fff}
+.canvas{position:relative;width:calc(var(--w)*1px);height:calc(var(--h)*1px);background:#000;overflow:hidden}
+.abs{position:absolute}
+img{display:block}
+
+/* texture: 2% is the rule, 3% the ceiling. Triangle side = 18% of a 1080 canvas. */
+.pattern{position:absolute;inset:0;background:url(../assets/pattern/ibw-block-pattern-tile.svg) 0 0/194px auto;opacity:.02}
+
+/* top light. --strength .25 with a photo, .5 type-led (ceiling). Gone by 15% of the height. */
+.top-light{--strength:.25;--s:calc(var(--h)*.069px);position:absolute;left:-3%;right:-3%;top:calc(var(--s)*-3);height:calc(var(--s)*3.35);
+ opacity:calc(var(--strength)*2);filter:blur(var(--s));
+ background:linear-gradient(90deg,rgba(255,162,50,.3) 0%,rgba(255,162,50,.55) 10%,#F450B2 33%,rgba(63,203,255,.85) 68%,rgba(208,216,29,.22) 100%)}
+
+/* corner light for type-led posts (sponsor, announcement) */
+.corner-light{--a:.3;position:absolute;inset:0;opacity:calc(var(--a)/.3);
+ background:
+  radial-gradient(circle 918px at 0 100%,rgba(95,208,138,.3),rgba(95,208,138,.186) 25%,rgba(95,208,138,.084) 50%,rgba(95,208,138,.021) 76%,transparent),
+  radial-gradient(circle 918px at 42% 112%,rgba(63,203,255,.24),rgba(63,203,255,.149) 25%,rgba(63,203,255,.067) 50%,rgba(63,203,255,.017) 76%,transparent),
+  radial-gradient(circle 918px at 100% 100%,rgba(255,162,50,.3),rgba(255,162,50,.186) 25%,rgba(255,162,50,.084) 50%,rgba(255,162,50,.021) 76%,transparent)}
+
+/* one soft patch behind a shoulder (keynote only), under 30% */
+.side-light{position:absolute;left:-30%;top:24%;width:84%;height:50%;opacity:.28;
+ background:radial-gradient(closest-side,#E8C52E,rgba(255,162,50,.45) 48%,transparent)}
+
+/* thin frame: 3 px at 70%, inset 42 px, radius 22 px. No glow. Content sits inside .frame-in */
+.frame{position:absolute;inset:42px}
+.frame::before{content:"";position:absolute;inset:0;border-radius:22px;padding:3px;opacity:.7;z-index:5;pointer-events:none;
+ background:linear-gradient(135deg,var(--ibw-spectrum));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude}
+.frame-in{position:absolute;inset:3px;border-radius:19px;overflow:hidden}
+
+/* labels */
+.chip{display:inline-block;background:#fff;color:#111;border-radius:8px;padding:14px 24px 12px;font:600 36px/1 Jost;letter-spacing:.09em;text-transform:uppercase}
+.name{font:600 104px/1 Jost;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.role{font:400 41px/1.2 Jost;letter-spacing:-.01em;white-space:nowrap}
+.kicker{font:500 30px/1.2 Jost;letter-spacing:.09em;text-transform:uppercase}
+.headline{font:700 96px/1 Jost;letter-spacing:-.02em;text-transform:uppercase}
+.caption{font:400 22px/1.4 Jost;color:var(--ibw-muted)}
+.date-pill{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:15px 38px;font:500 30px/1.1 Jost;white-space:nowrap;text-transform:uppercase}
+.cta{position:relative;display:inline-block;border:1.5px solid rgba(255,255,255,.75);border-radius:60px;overflow:hidden;background:#000;padding:20px 34px;font:600 28px/1 Jost;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+.cta::before{content:"";position:absolute;left:15%;right:15%;bottom:-70%;height:110%;border-radius:50%;opacity:.45;filter:blur(16px);background:linear-gradient(90deg,#D0D81D,#3FCBFF,#F450B2,#FFA232)}
+.cta span{position:relative}
+.tier{display:inline-block;border:1.5px solid rgba(255,255,255,.55);border-radius:60px;padding:16px 34px;font:600 27px/1 Jost;letter-spacing:.07em;color:#111;text-transform:uppercase;white-space:nowrap}
+.tier.platinum{background:linear-gradient(112deg,#8FA39D,#E9F5F0 22%,#C3D3CD 45%,#F2FBF7 62%,#8A9C96)}
+.tier.gold{background:linear-gradient(112deg,#9A7524,#F8E3A0 22%,#D9B34E 45%,#FFF1C2 62%,#94701F)}
+.tier.silver{background:linear-gradient(112deg,#83888E,#F1F3F5 22%,#B9BEC4 45%,#FAFBFC 62%,#7F848A)}
+.tier.bronze{background:linear-gradient(112deg,#7A4A26,#EBC09A 22%,#BD7F4E 45%,#F6D6B8 62%,#744622)}
+.glass{position:relative;border:2px solid rgba(255,255,255,.75);border-radius:34px;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.glass::before{content:"";position:absolute;inset:0;background:radial-gradient(130% 34% at 50% 104%,rgba(215,230,225,.62),transparent),linear-gradient(180deg,rgba(255,255,255,.2),transparent 26%);box-shadow:inset 0 0 34px rgba(255,255,255,.3)}
+.glass img{position:relative}
+.fading{font:700 190px/.8 Jost;letter-spacing:-.01em;white-space:nowrap;color:transparent;background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.1) 98%);-webkit-background-clip:text;background-clip:text}

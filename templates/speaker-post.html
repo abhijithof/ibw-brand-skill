@@ -1,0 +1,21 @@
+<!-- Speaker post. Sizes: 1080x1350 (default), 1080x1080, 1080x1920, 1600x900
+     Slots: first, last, role (Role | Company), photo (transparent cut-out with both shoulders complete)
+     Optional: chip=SPEAKER -->
+<style>
+.ph{position:absolute}.ph img{width:100%}
+.fade{position:absolute;left:0;right:0;bottom:0}
+.who{position:absolute;left:57px;bottom:57px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.who .name{margin-top:8px}
+.s1080x1350 .ph{width:92%;right:-50px;bottom:17%}.s1080x1350 .fade{height:50%;background:linear-gradient(0deg,#000 36%,transparent)}
+.s1080x1080 .ph{width:68%;right:-40px;bottom:13%}.s1080x1080 .fade{height:50%;background:linear-gradient(0deg,#000 36%,transparent)}
+.s1080x1920 .ph{width:102%;left:0;bottom:28%}.s1080x1920 .fade{height:55%;background:linear-gradient(0deg,#000 52%,transparent)}.s1080x1920 .who{bottom:96px}.s1080x1920 .name{font-size:120px}
+.s1600x900 .ph{height:92%;right:90px;bottom:0}.s1600x900 .ph img{height:100%;width:auto}.s1600x900 .fade{height:22%;background:linear-gradient(0deg,#000,transparent)}
+</style>
+<div class="pattern"></div>
+<div class="frame"><div class="frame-in">
+  <div class="pattern"></div><div class="top-light" style="--strength:.25"></div>
+  <div class="ph"><img src="{{photo}}" alt=""></div><div class="fade"></div>
+  <img class="abs logo" style="left:57px;top:57px;height:116px" src="{{logo:main-on-dark}}" alt="India Blockchain Week 2026">
+  <img class="abs" style="right:57px;top:91px;height:46px" src="{{logo:hashed}}" alt="Hashed Emergent">
+  <div class="who"><div class="chip">{{chip=SPEAKER}}</div><div class="name">{{first}}<br>{{last}}</div><div class="role">{{role}}</div></div>
+</div></div>

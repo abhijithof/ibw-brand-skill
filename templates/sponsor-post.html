@@ -1,0 +1,9 @@
+<!-- Sponsor post. Size: 1080x1080. The partner's logo is the subject.
+     Slots: partner_logo (official file, version made for dark backgrounds), tier (platinum | gold | silver | bronze)
+     Optional: label (default "<tier> sponsor"), word=SPONSOR, logo_w=65 (% of the panel) -->
+<div class="pattern"></div><div class="corner-light"></div><div class="top-light" style="--strength:.5"></div>
+<img class="abs logo" style="left:50%;transform:translateX(-50%);top:52px;height:114px" src="{{logo:main-on-dark}}" alt="India Blockchain Week 2026">
+<div class="abs" style="left:0;right:0;top:318px;display:flex;justify-content:center"><div class="fading">{{word=SPONSOR}}</div></div>
+<div class="glass abs" style="left:177px;top:436px;width:726px;height:378px"><img src="{{partner_logo}}" style="width:{{logo_w=65}}%;max-height:52%;object-fit:contain" alt="Partner logo"></div>
+<div class="abs" style="left:0;right:0;top:407px;text-align:center"><div class="tier {{tier}}">{{label=@tier sponsor}}</div></div>
+<img class="abs" style="left:50%;transform:translateX(-50%);bottom:52px;height:52px" src="{{logo:hashed}}" alt="Hashed Emergent">

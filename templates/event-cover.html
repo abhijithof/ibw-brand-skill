@@ -1,0 +1,13 @@
+<!-- Event cover. Size: 1920x1080. A real photo of the room, dimmed until the logo is the brightest thing.
+     Slots: photo (our own event photo), date (e.g. MONTH 1 - 2 | VENUE, CITY; confirmed by the team)
+     Optional: lockup=conference-stacked-on-dark, title_sponsor (logo file, dark-background version), dim=.45 (0 to 1, raise it until the logo is the brightest thing) -->
+<style>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}</style>
+<img class="bg" src="{{photo}}" alt="">
+<div class="abs" style="inset:0;background:rgba(0,0,0,.4)"></div>
+<div class="top-light" style="--strength:.25"></div>
+<div class="abs" style="inset:40px;border-radius:20px;background:rgba(0,0,0,{{dim=.45}});border:1px solid rgba(255,255,255,.28)"></div>
+<div class="abs" style="inset:40px;border-radius:20px;background:radial-gradient(60% 60% at 50% 50%,rgba(0,0,0,.45),transparent)"></div>
+<div class="abs" style="left:0;right:0;top:120px;display:flex;flex-direction:column;align-items:center;gap:12px"><div class="caption" style="color:#fff">HOSTED BY</div><img style="height:54px" src="{{logo:hashed}}" alt="Hashed Emergent"></div>
+<div class="abs" style="inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px"><img class="logo" style="width:760px" src="{{logo:@lockup}}" alt="IBW 2026"><div class="date-pill">{{date}}</div></div>
+<!--if title_sponsor--><div class="abs" style="left:0;right:0;bottom:100px;display:flex;flex-direction:column;align-items:center;gap:14px"><div class="caption" style="color:#fff">TITLE SPONSOR</div><img style="height:46px" src="{{title_sponsor}}" alt="Title sponsor"></div><!--end-->
+<!--defaults lockup=conference-stacked-on-dark-->

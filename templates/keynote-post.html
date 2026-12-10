@@ -1,0 +1,16 @@
+<!-- Keynote post. Size: 1080x1350. A bigger face, no frame, no chip.
+     Slots: name, role (Role | Company), photo (transparent cut-out, complete shoulders)
+     Optional: photo_w=100 (photo width, % of canvas), photo_y=0 (px, positive moves down).
+     Aim: hair starts about 6% from the top, chin at about 56%, and the face clears both logos -->
+<style>
+.ph{position:absolute;left:50%;transform:translateX(-50%);width:{{photo_w=100}}%;bottom:calc({{photo_y=0}}px*-1)}.ph img{width:100%}
+.v{position:absolute;top:300px;writing-mode:vertical-rl;font:800 160px/.8 Jost;letter-spacing:-.01em;color:transparent;-webkit-background-clip:text;background-clip:text}
+</style>
+<div class="pattern" style="opacity:.03"></div><div class="top-light" style="--strength:.2"></div><div class="side-light"></div>
+<div class="v" style="right:46px;background-image:linear-gradient(180deg,#fff 40%,rgba(255,255,255,.15) 95%)">KEYNOTE</div>
+<div class="v" style="right:190px;background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.1) 80%)">SPEAKER</div>
+<div class="ph"><img src="{{photo}}" alt=""></div>
+<div class="abs" style="left:0;right:0;bottom:0;height:42%;background:linear-gradient(0deg,#000 30%,transparent)"></div>
+<img class="abs logo" style="left:83px;top:83px;height:116px" src="{{logo:main-on-dark}}" alt="India Blockchain Week 2026">
+<img class="abs" style="right:76px;top:117px;height:46px" src="{{logo:hashed}}" alt="Hashed Emergent">
+<div class="abs" style="left:0;right:0;bottom:108px;text-align:center"><div class="name" style="font-weight:700;font-size:96px">{{name}}</div><div class="role" style="margin-top:8px">{{role}}</div></div>
